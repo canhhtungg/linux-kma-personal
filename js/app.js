@@ -162,7 +162,6 @@ function renderHome(main) {
                 <span class="badge ${badgeCls}">${d.load}</span>
               </div>
               <div class="day-card-title">${d.title}</div>
-              <div class="day-card-refs">${d.examRefs.join(' · ')}</div>
             </div>
             <div class="day-card-links">
               <a href="#/day/${d.id}/theory">Lý thuyết</a>
@@ -237,8 +236,6 @@ function renderDay(main, dayId, tab) {
         <div class="page-sub" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
           <span class="badge ${badgeCls}">${day.load}</span>
           <span>${day.duration}</span>
-          <span>·</span>
-          <span>${day.examRefs.join(' · ')}</span>
         </div>
       </div>
       <div class="page-meta">
