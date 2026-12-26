@@ -1,4 +1,4 @@
-// Reusable Ubuntu 22.04 GNOME Terminal UI widget (with vi, nano, cat >, Script Editor, Auto-explainer)
+// Minimal Ubuntu 22.04 Live Terminal widget (vi, nano, cat >, Script Editor, live flag explainer)
 
 import { LinuxVM } from './vfs.js';
 import { UbuntuShell } from './shell.js';
@@ -10,36 +10,32 @@ function escHtml(s) {
 export class TerminalWidget {
   constructor(container, opts = {}) {
     this.container = container;
-    this.vm = opts.vm || new LinuxVM('ubuntu-live');
+    this.vm = opts.vm || new LinuxVM();
     this.shell = new UbuntuShell(this.vm);
     this.tall = Boolean(opts.tall);
     this.onCommand = opts.onCommand || null;
     this.histIdx = 0;
-    this.slateTheme = false;
     this.scriptOpen = false;
-    this.interactiveMode = null; // null | { type: 'vi'|'nano'|'cat', target, append, viMode: 'NORMAL'|'INSERT', lines: [] }
+    this.interactiveMode = null;
     this.lines = [];
-    this.lastExplainer = 'Gõ <strong>sudo -i</strong> để lên root, hoặc bấm <strong>Script</strong> để viết file .sh';
+    this.lastExplainer = 'Ubuntu 22.04 Live · Gõ <strong>sudo -i</strong> để lên root, <strong>help</strong> để xem lệnh.';
 
     this._bootBanner();
     this.render();
   }
 
   _bootBanner() {
-    const distro = this.vm.distroMode === 'fedora-live'
-      ? 'Fedora Workstation Live (CLI) — gõ "su" để lên root'
-      : 'Ubuntu 22.04.4 LTS (KMA Live) — gõ "sudo -i" để lên root';
     this.lines = [
-      { cls: 'ubu-out-muted', text: `${distro} | Gõ "help" để xem lệnh | Tab hoàn thành lệnh` },
+      { cls: 'ubu-out-muted', text: 'Ubuntu 22.04.4 LTS (Live) — gõ "sudo -i" để lên root, Tab để hoàn thành lệnh' },
     ];
   }
 
-  resetVM(mode = this.vm.distroMode) {
-    this.vm.reset(mode);
+  resetVM() {
+    this.vm.reset();
     this.interactiveMode = null;
     this.histIdx = 0;
     this._bootBanner();
-    this.lastExplainer = 'Đã khôi phục máy ảo về trạng thái sạch.';
+    this.lastExplainer = 'Đã khôi phục máy ảo sạch.';
     this.render();
     if (this.onCommand) this.onCommand(this.vm);
   }
@@ -96,10 +92,10 @@ export class TerminalWidget {
       viCmd: '',
       content: initial,
       statusMsg: res.interactive === 'vi'
-        ? `"${res.target}" [NORMAL] — bấm i để nhập, dd xóa dòng, :wq lưu&thoát, :q! hủy`
+        ? `"${res.target}" [NORMAL] — i nhập · dd xóa dòng · :wq lưu · :q! hủy`
         : res.interactive === 'nano'
-          ? `GNU nano — ${res.target} | Ctrl+O Lưu | Ctrl+X Thoát`
-          : `cat ${res.append ? '>>' : '>'} ${res.target} — nhập nội dung, Ctrl+D kết thúc & lưu, Ctrl+Z tạm dừng`,
+          ? `GNU nano — ${res.target} · Ctrl+O Lưu · Ctrl+X Thoát`
+          : `cat ${res.append ? '>>' : '>'} ${res.target} · Ctrl+D lưu · Ctrl+Z tạm dừng`,
     };
     this.render();
   }
@@ -151,10 +147,10 @@ export class TerminalWidget {
         <div class="ubu-editor-pane">
           <div class="ubu-ed-head">
             <span>${m.type.toUpperCase()} — ${escHtml(m.target)} ${isVi ? `[${m.viMode}]` : ''}</span>
-            <div style="display:flex;gap:6px;">
-              ${isVi ? `<button class="ubu-tbtn" data-ed="vi-insert">i (Insert)</button><button class="ubu-tbtn" data-ed="vi-dd">dd (Xóa dòng)</button>` : ''}
-              <button class="ubu-tbtn active" data-ed="save-quit">${isVi ? ':wq Lưu & Thoát' : m.type === 'nano' ? 'Ctrl+O & X' : 'Ctrl+D Lưu'}</button>
-              <button class="ubu-tbtn" data-ed="quit-discard">${isVi ? ':q! Hủy' : m.type === 'cat' ? 'Ctrl+Z Tạm dừng' : 'Thoát'}</button>
+            <div style="display:flex;gap:5px;">
+              ${isVi ? `<button class="ubu-tbtn" data-ed="vi-insert">i</button><button class="ubu-tbtn" data-ed="vi-dd">dd</button>` : ''}
+              <button class="ubu-tbtn active" data-ed="save-quit">${isVi ? ':wq' : m.type === 'nano' ? 'Lưu & Thoát' : 'Ctrl+D Lưu'}</button>
+              <button class="ubu-tbtn" data-ed="quit-discard">${isVi ? ':q!' : m.type === 'cat' ? 'Ctrl+Z' : 'Hủy'}</button>
             </div>
           </div>
           <textarea class="ubu-ed-textarea" ${isVi && m.viMode === 'NORMAL' ? 'readonly' : ''} spellcheck="false">${escHtml(m.content)}</textarea>
@@ -181,8 +177,8 @@ export class TerminalWidget {
       <div class="ubu-script-drawer">
         <div class="ubu-script-head">
           <input class="ubu-script-name" value="/root/AT160230_bai3.sh" placeholder="Đường dẫn script (.sh)" />
-          <button class="ubu-tbtn active" data-act="save-run-script">Lưu + chmod +x + Chạy</button>
-          <button class="ubu-tbtn" data-act="save-script">Chỉ lưu file</button>
+          <button class="ubu-tbtn active" data-act="save-run-script">Lưu &amp; Chạy</button>
+          <button class="ubu-tbtn" data-act="save-script">Chỉ lưu</button>
           <button class="ubu-tbtn" data-act="close-script">Đóng</button>
         </div>
         <textarea class="ubu-script-area" spellcheck="false" placeholder="#!/bin/bash&#10;# Viết lệnh thực hành vào đây..."></textarea>
@@ -190,25 +186,22 @@ export class TerminalWidget {
     ` : '';
 
     this.container.innerHTML = `
-      <div class="ubu-term-wrap ${this.slateTheme ? 'slate' : ''}">
-        <div class="ubu-titlebar">
-          <div class="ubu-title-left">
+      <div class="ubu-term-wrap">
+        <div class="ubu-header">
+          <div class="ubu-head-left">
+            <div class="ubu-dots">
+              <span class="ubu-dot ubu-dot-r"></span>
+              <span class="ubu-dot ubu-dot-y"></span>
+              <span class="ubu-dot ubu-dot-g"></span>
+            </div>
             <span class="ubu-title-text">${escHtml(title)}</span>
           </div>
-          <div class="ubu-win-btns">
-            <span class="ubu-win-dot ubu-dot-min"></span>
-            <span class="ubu-win-dot ubu-dot-max"></span>
-            <span class="ubu-win-dot ubu-dot-close"></span>
+          <div class="ubu-actions">
+            <button class="ubu-tbtn" data-act="quick-root">sudo -i</button>
+            <button class="ubu-tbtn ${this.scriptOpen ? 'active' : ''}" data-act="toggle-script">Script</button>
+            <button class="ubu-tbtn" data-act="clear">Clear</button>
+            <button class="ubu-tbtn" data-act="reset">Khôi phục</button>
           </div>
-        </div>
-        <div class="ubu-toolbar">
-          <button class="ubu-tbtn ${this.vm.distroMode === 'ubuntu-live' ? 'active' : ''}" data-act="mode-ubuntu">Ubuntu Live</button>
-          <button class="ubu-tbtn ${this.vm.distroMode === 'fedora-live' ? 'active' : ''}" data-act="mode-fedora">Fedora Live</button>
-          <button class="ubu-tbtn" data-act="quick-root">${this.vm.distroMode === 'fedora-live' ? 'su' : 'sudo -i'}</button>
-          <button class="ubu-tbtn ${this.scriptOpen ? 'active' : ''}" data-act="toggle-script">Script (.sh)</button>
-          <button class="ubu-tbtn" data-act="clear">Clear</button>
-          <button class="ubu-tbtn" data-act="reset">Khôi phục sạch</button>
-          <button class="ubu-tbtn" data-act="toggle-bg" style="margin-left:auto">${this.slateTheme ? 'Ubuntu #300A24' : 'Slate'}</button>
         </div>
         ${bodyHtml}
         ${scriptHtml}
@@ -224,24 +217,21 @@ export class TerminalWidget {
     root.querySelectorAll('[data-act]').forEach(btn => {
       btn.addEventListener('click', () => {
         const act = btn.dataset.act;
-        if (act === 'mode-ubuntu') this.resetVM('ubuntu-live');
-        else if (act === 'mode-fedora') this.resetVM('fedora-live');
-        else if (act === 'quick-root') this.execUserLine(this.vm.distroMode === 'fedora-live' ? 'su' : 'sudo -i');
+        if (act === 'quick-root') this.execUserLine('sudo -i');
         else if (act === 'toggle-script') { this.scriptOpen = !this.scriptOpen; this.render(); }
         else if (act === 'close-script') { this.scriptOpen = false; this.render(); }
         else if (act === 'clear') { this.lines = []; this.render(); this._scrollBottom(); }
         else if (act === 'reset') this.resetVM();
-        else if (act === 'toggle-bg') { this.slateTheme = !this.slateTheme; this.render(); }
         else if (act === 'save-script' || act === 'save-run-script') {
           const fname = root.querySelector('.ubu-script-name')?.value.trim() || '/root/bai_thi.sh';
           const body = root.querySelector('.ubu-script-area')?.value || '';
           const w = this.vm.writeFile(fname, body.endsWith('\n') ? body : body + '\n', false);
           if (!w.ok) {
-            this.lines.push({ cls: 'ubu-out-err', text: `Không lưu được ${fname}: ${w.err} (hãy chạy sudo -i nếu lưu vào /root)` });
+            this.lines.push({ cls: 'ubu-out-err', text: `Không lưu được ${fname}: ${w.err} (chạy sudo -i nếu lưu vào /root)` });
             this.render();
             return;
           }
-          this.lines.push({ cls: 'ubu-out-ok', text: `Đã lưu script: ${fname}` });
+          this.lines.push({ cls: 'ubu-out-ok', text: `Đã lưu: ${fname}` });
           if (act === 'save-run-script') {
             this.execUserLine(`chmod +x ${fname}`);
             this.execUserLine(fname.startsWith('/') ? fname : `./${fname}`);
@@ -265,14 +255,14 @@ export class TerminalWidget {
             if (m.viMode === 'INSERT' && e.key === 'Escape') {
               e.preventDefault();
               m.viMode = 'NORMAL';
-              m.statusMsg = '-- NORMAL -- (nhấn : để gõ :wq / :q!, i để nhập, dd xóa dòng)';
+              m.statusMsg = '-- NORMAL -- (:wq lưu, :q! hủy, i nhập, dd xóa dòng)';
               this.render();
             } else if (m.viMode === 'NORMAL') {
               if (e.key === 'i' || e.key === 'a' || e.key === 'o') {
                 e.preventDefault();
                 if (e.key === 'o') m.content = (m.content ? m.content + '\n' : '');
                 m.viMode = 'INSERT';
-                m.statusMsg = '-- INSERT -- (nhấn Esc để về NORMAL)';
+                m.statusMsg = '-- INSERT -- (Esc để về NORMAL)';
                 this.render();
               } else if (e.key === ':') {
                 e.preventDefault();
@@ -294,7 +284,7 @@ export class TerminalWidget {
               const pid = this.vm.nextPid++;
               this.vm.processes.push({ pid, user: this.vm.currentUser, cpu: 0, mem: 0, stat: 'T', nice: 0, cmd: `cat > ${m.target}` });
               this.vm.jobs.push({ id: this.vm.jobs.length + 1, pid, state: 'Stopped', cmd: `cat > ${m.target}` });
-              this.lines.push({ cls: 'ubu-out-warn', text: `^Z\n[${this.vm.jobs.length}]+  Stopped   cat > ${m.target} (Ctrl+Z chỉ TẠM DỪNG job! Dùng Ctrl+D để kết thúc EOF)` });
+              this.lines.push({ cls: 'ubu-out-warn', text: `^Z  Stopped cat > ${m.target} (Ctrl+Z tạm dừng — dùng Ctrl+D để kết thúc EOF)` });
               this.interactiveMode = null;
               this.render();
               this._scrollBottom();
@@ -310,8 +300,8 @@ export class TerminalWidget {
           if (e.key === 'Enter') {
             const v = cmdInp.value.trim();
             if (v === ':wq' || v === ':wq!' || v === ':x') this._saveInteractive(true);
-            else if (v === ':w' || v === ':w!') { this._saveInteractive(false); m.viMode = 'NORMAL'; m.statusMsg = 'Đã lưu!'; this.render(); }
-            else if (v === ':q' || v === ':q!') { this.interactiveMode = null; this.lines.push({ cls: 'ubu-out-muted', text: '[vi] Đã thoát không lưu thay đổi' }); this.render(); this._scrollBottom(); }
+            else if (v === ':w' || v === ':w!') { this._saveInteractive(false); m.viMode = 'NORMAL'; m.statusMsg = 'Đã lưu'; this.render(); }
+            else if (v === ':q' || v === ':q!') { this.interactiveMode = null; this.lines.push({ cls: 'ubu-out-muted', text: '[vi] Đã thoát không lưu' }); this.render(); this._scrollBottom(); }
             else { m.viMode = 'NORMAL'; m.statusMsg = `Lệnh không hỗ trợ: ${v} (dùng :wq, :w, :q!)`; this.render(); }
           }
         });
@@ -332,7 +322,7 @@ export class TerminalWidget {
               const pid = this.vm.nextPid++;
               this.vm.processes.push({ pid, user: this.vm.currentUser, cpu: 0, mem: 0, stat: 'T', nice: 0, cmd: `cat > ${m.target}` });
               this.vm.jobs.push({ id: this.vm.jobs.length + 1, pid, state: 'Stopped', cmd: `cat > ${m.target}` });
-              this.lines.push({ cls: 'ubu-out-warn', text: `^Z  Stopped cat > ${m.target} (Ctrl+Z tạm dừng, Ctrl+D mới kết thúc nhập!)` });
+              this.lines.push({ cls: 'ubu-out-warn', text: `^Z  Stopped cat > ${m.target} (Ctrl+D mới kết thúc nhập)` });
             } else {
               this.lines.push({ cls: 'ubu-out-muted', text: `[${m.type}] Đã thoát không lưu` });
             }
@@ -348,7 +338,7 @@ export class TerminalWidget {
     const screen = root.querySelector('.ubu-screen');
     const inp = root.querySelector('.ubu-input');
     if (screen && inp) {
-      screen.addEventListener('click', (e) => {
+      screen.addEventListener('click', () => {
         if (window.getSelection().toString() === '') inp.focus();
       });
       inp.addEventListener('keydown', (e) => {

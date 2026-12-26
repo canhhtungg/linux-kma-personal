@@ -54,18 +54,16 @@ export function simpleMd5(str) {
 }
 
 export class LinuxVM {
-  constructor(mode = 'ubuntu-live') {
-    this.distroMode = mode; // 'ubuntu-live' | 'fedora-live'
+  constructor() {
     this.reset();
   }
 
-  reset(mode = this.distroMode) {
-    this.distroMode = mode;
+  reset() {
     this.nextInode = 100;
     this.nextUid = 1001;
     this.nextGid = 1001;
     this.nextPid = 1200;
-    this.hostname = mode === 'fedora-live' ? 'fedora-kma' : 'kma-vm';
+    this.hostname = 'kma-vm';
     this.umask = 0o022;
     this.lastExitCode = 0;
     this.lastBgPid = 0;
@@ -74,7 +72,7 @@ export class LinuxVM {
     this.commandLog = [];
     this.userStack = [];
 
-    const defaultUser = mode === 'fedora-live' ? 'liveuser' : 'ubuntu';
+    const defaultUser = 'ubuntu';
     this.currentUser = defaultUser;
     this.cwd = `/home/${defaultUser}`;
 

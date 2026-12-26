@@ -1,14 +1,15 @@
-// Persistent localStorage state for checklist, Q&A ratings, lab pass status, exams, and quiz
+// Persistent localStorage state
 
-const STORAGE_KEY = 'linux_kma_personal_v1';
+const STORAGE_KEY = 'linux_kma_personal_v2';
 
 const defaultState = () => ({
-  theme: 'dark',
-  checklist: {},     // { "day1-0": true }
-  qaStatus: {},      // { "d1-q1": "ok" | "review" }
-  labPassed: {},     // { "lab-2-1": true }
-  examDone: {},      // { "1": true }
-  quizAnswers: {},   // { "q01": selectedIndex }
+  theme: 'light',
+  sidebarCollapsed: false,
+  checklist: {},
+  qaStatus: {},
+  labPassed: {},
+  examDone: {},
+  quizAnswers: {},
 });
 
 export function loadState() {
