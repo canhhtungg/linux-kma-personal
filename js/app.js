@@ -113,7 +113,7 @@ function parseRoute() {
   if (!parts.length) return { view: 'home' };
   if (parts[0] === 'day') {
     const dayId = Math.max(1, Math.min(6, parseInt(parts[1], 10) || 1));
-    const tab = ['theory', 'qa', 'lab', 'checklist'].includes(parts[2]) ? parts[2] : 'theory';
+    const tab = ['theory', 'practice', 'qa', 'lab', 'checklist'].includes(parts[2]) ? parts[2] : 'theory';
     return { view: 'day', dayId, tab };
   }
   if (parts[0] === 'exam' && parts[1]) return { view: 'exams', examId: parseInt(parts[1], 10) || 1 };
@@ -166,6 +166,7 @@ function renderHome(main) {
             </div>
             <div class="day-card-links">
               <a href="#/day/${d.id}/theory">Lý thuyết</a>
+              <a href="#/day/${d.id}/practice">Trắc nghiệm</a>
               <a href="#/day/${d.id}/qa">Vấn đáp</a>
               <a class="primary-link" href="#/day/${d.id}/lab">Lab ${pLab}/${d.labIds.length}</a>
             </div>
@@ -226,6 +227,8 @@ function renderDay(main, dayId, tab) {
 
   const badgeCls = day.loadColor === 'red' ? 'badge-red' : day.loadColor === 'green' ? 'badge-green' : 'badge-amber';
   const dayLabs = day.labIds.map(id => LABS.find(l => l.id === id)).filter(Boolean);
+  const dayQuiz = QUIZ_QUESTIONS.filter(q => q.day === dayId);
+  const dayQuizRight = dayQuiz.filter(q => state.quizAnswers[q.id] === q.ans).length;
 
   main.innerHTML = `
     <div class="page-head">
@@ -246,6 +249,7 @@ function renderDay(main, dayId, tab) {
 
     <div class="segmented" role="tablist">
       <button class="seg-btn ${tab === 'theory' ? 'active' : ''}" data-tab="theory">Lý thuyết</button>
+      <button class="seg-btn ${tab === 'practice' ? 'active' : ''}" data-tab="practice">Flashcards &amp; Trắc nghiệm (${dayQuizRight}/${dayQuiz.length})</button>
       <button class="seg-btn ${tab === 'qa' ? 'active' : ''}" data-tab="qa">Vấn đáp (${day.qa.length})</button>
       <button class="seg-btn ${tab === 'lab' ? 'active' : ''}" data-tab="lab">Thực hành (${dayLabs.filter(l => state.labPassed[l.id]).length}/${dayLabs.length})</button>
       <button class="seg-btn ${tab === 'checklist' ? 'active' : ''}" data-tab="checklist">Checklist</button>
@@ -263,45 +267,167 @@ function renderDay(main, dayId, tab) {
   if (tab === 'theory') {
     body.innerHTML = `
       ${day.theoryHtml}
-      <div class="card" style="margin-top:16px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <h2 style="margin:0">Flashcards (${day.flashcards.length})</h2>
-          <button class="btn btn-sm btn-subtle" id="flipAllCards">Lật tất cả</button>
-        </div>
-        <div class="flash-grid">
-          ${day.flashcards.map((fc, i) => `
-            <div class="flashcard" data-fc="${i}">
-              <div class="flashcard-inner">
-                <div class="flash-face flash-front">
-                  <div>
-                    <div class="flash-side">Câu hỏi</div>
-                    <div class="flash-txt">${esc(fc.front)}</div>
-                  </div>
-                  <small>Chạm để lật</small>
-                </div>
-                <div class="flash-face flash-back">
-                  <div>
-                    <div class="flash-side">Đáp án</div>
-                    <div class="flash-txt">${esc(fc.back)}</div>
-                  </div>
-                  <small>Chạm để quay lại</small>
-                </div>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
       <div style="margin-top:20px;display:flex;justify-content:flex-end">
-        <a class="btn btn-primary" href="#/day/${dayId}/qa">Chuyển sang Vấn đáp</a>
+        <a class="btn btn-primary" href="#/day/${dayId}/practice">Flashcards &amp; Trắc nghiệm (${dayQuiz.length} câu)</a>
       </div>
     `;
+  }
 
-    let allFlipped = false;
-    $$('.flashcard', body).forEach(el => el.addEventListener('click', () => el.classList.toggle('flipped')));
-    $('#flipAllCards', body)?.addEventListener('click', () => {
-      allFlipped = !allFlipped;
-      $$('.flashcard', body).forEach(el => el.classList.toggle('flipped', allFlipped));
-    });
+  else if (tab === 'practice') {
+    let qFilter = 'all';
+    let shuffledOrder = null;
+
+    const renderPractice = () => {
+      const baseList = shuffledOrder
+        ? shuffledOrder.map(id => dayQuiz.find(q => q.id === id)).filter(Boolean)
+        : dayQuiz;
+      const list = baseList.filter(q => {
+        if (qFilter === 'unanswered') return state.quizAnswers[q.id] === undefined;
+        if (qFilter === 'wrong') return state.quizAnswers[q.id] !== undefined && state.quizAnswers[q.id] !== q.ans;
+        return true;
+      });
+      const right = dayQuiz.filter(q => state.quizAnswers[q.id] === q.ans).length;
+      const wrong = dayQuiz.filter(q => state.quizAnswers[q.id] !== undefined && state.quizAnswers[q.id] !== q.ans).length;
+
+      body.innerHTML = `
+        <div class="card" style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <h2 style="margin:0">Flashcards (${day.flashcards.length})</h2>
+            <button class="btn btn-sm btn-subtle" id="flipAllCards">Lật tất cả</button>
+          </div>
+          <div class="flash-grid">
+            ${day.flashcards.map((fc, i) => `
+              <div class="flashcard" data-fc="${i}">
+                <div class="flashcard-inner">
+                  <div class="flash-face flash-front">
+                    <div>
+                      <div class="flash-side">Câu hỏi</div>
+                      <div class="flash-txt">${esc(fc.front)}</div>
+                    </div>
+                    <small>Chạm để lật</small>
+                  </div>
+                  <div class="flash-face flash-back">
+                    <div>
+                      <div class="flash-side">Đáp án</div>
+                      <div class="flash-txt">${esc(fc.back)}</div>
+                    </div>
+                    <small>Chạm để quay lại</small>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 12px">
+          <h2 style="margin:0;font-size:17px;font-weight:600">Trắc nghiệm ${day.shortTitle} (${dayQuiz.length} câu)</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-sm btn-subtle" id="btnShuffleDayQuiz">Xáo trộn</button>
+            <button class="btn btn-sm btn-subtle" id="btnResetDayQuiz">Làm lại</button>
+          </div>
+        </div>
+
+        <div class="pills" style="justify-content:space-between">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="pill ${qFilter === 'all' ? 'active' : ''}" data-qf="all">Tất cả (${dayQuiz.length})</button>
+            <button class="pill ${qFilter === 'unanswered' ? 'active' : ''}" data-qf="unanswered">Chưa làm (${dayQuiz.length - right - wrong})</button>
+            <button class="pill ${qFilter === 'wrong' ? 'active' : ''}" data-qf="wrong">Làm sai (${wrong})</button>
+          </div>
+          <div id="dayQuizScore" style="display:flex;gap:12px;font-size:13px;color:var(--text-secondary)">
+            <span style="color:var(--green)"><strong>${right}</strong> Đúng</span>
+            <span style="color:var(--red)"><strong>${wrong}</strong> Sai</span>
+            <span><strong>${dayQuiz.length - right - wrong}</strong> Chưa làm</span>
+          </div>
+        </div>
+
+        <div id="dayQuizList">
+          ${list.length ? list.map((q, idx) => {
+            const picked = state.quizAnswers[q.id];
+            const answered = picked !== undefined;
+            return `
+              <div class="card" data-qid="${q.id}">
+                <div style="margin-bottom:8px;font-weight:600">Câu ${idx + 1}. ${esc(q.q)}</div>
+                ${q.opts.map((opt, oi) => {
+                  let cls = '';
+                  if (answered) {
+                    if (oi === q.ans) cls = 'correct';
+                    else if (oi === picked) cls = 'wrong';
+                  }
+                  return `<button class="quiz-opt ${cls}" data-opt="${oi}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65 + oi)}. ${esc(opt)}</button>`;
+                }).join('')}
+                ${answered ? `<div class="note" style="margin-top:10px">${esc(q.exp)}</div>` : ''}
+              </div>
+            `;
+          }).join('') : '<div class="card" style="color:var(--text-secondary)">Không có câu nào trong bộ lọc này.</div>'}
+        </div>
+
+        <div style="margin-top:20px;display:flex;justify-content:space-between">
+          <a class="btn btn-subtle" href="#/day/${dayId}/theory">Lý thuyết</a>
+          <a class="btn btn-primary" href="#/day/${dayId}/qa">Chuyển sang Vấn đáp</a>
+        </div>
+      `;
+
+      let allFlipped = false;
+      $$('.flashcard', body).forEach(el => el.addEventListener('click', () => el.classList.toggle('flipped')));
+      $('#flipAllCards', body)?.addEventListener('click', () => {
+        allFlipped = !allFlipped;
+        $$('.flashcard', body).forEach(el => el.classList.toggle('flipped', allFlipped));
+      });
+
+      $$('[data-qf]', body).forEach(p => p.addEventListener('click', () => { qFilter = p.dataset.qf; renderPractice(); }));
+      $('#btnShuffleDayQuiz', body).addEventListener('click', () => {
+        shuffledOrder = [...dayQuiz].sort(() => Math.random() - 0.5).map(q => q.id);
+        renderPractice();
+      });
+      $('#btnResetDayQuiz', body).addEventListener('click', () => {
+        for (const q of dayQuiz) delete state.quizAnswers[q.id];
+        saveState(state);
+        updateProgressUI();
+        const tabBtn = main.querySelector('.seg-btn[data-tab="practice"]');
+        if (tabBtn) tabBtn.textContent = `Flashcards & Trắc nghiệm (0/${dayQuiz.length})`;
+        renderPractice();
+      });
+
+      // Grade in-place without scroll jump
+      $$('[data-opt]', body).forEach(btn => btn.addEventListener('click', () => {
+        const card = btn.closest('[data-qid]');
+        const qid = card.dataset.qid;
+        const q = dayQuiz.find(x => x.id === qid);
+        const picked = Number(btn.dataset.opt);
+        state.quizAnswers[qid] = picked;
+        saveState(state);
+        updateProgressUI();
+
+        $$('[data-opt]', card).forEach((b, oi) => {
+          b.disabled = true;
+          if (oi === q.ans) b.classList.add('correct');
+          else if (oi === picked) b.classList.add('wrong');
+        });
+        if (!card.querySelector('.note')) {
+          const note = document.createElement('div');
+          note.className = 'note';
+          note.style.marginTop = '10px';
+          note.textContent = q.exp;
+          card.appendChild(note);
+        }
+
+        const rNow = dayQuiz.filter(x => state.quizAnswers[x.id] === x.ans).length;
+        const wNow = dayQuiz.filter(x => state.quizAnswers[x.id] !== undefined && state.quizAnswers[x.id] !== x.ans).length;
+        const leftNow = dayQuiz.length - rNow - wNow;
+        const tabBtn = main.querySelector('.seg-btn[data-tab="practice"]');
+        if (tabBtn) tabBtn.textContent = `Flashcards & Trắc nghiệm (${rNow}/${dayQuiz.length})`;
+        const scoreEl = $('#dayQuizScore', body);
+        if (scoreEl) {
+          scoreEl.innerHTML = `<span style="color:var(--green)"><strong>${rNow}</strong> Đúng</span><span style="color:var(--red)"><strong>${wNow}</strong> Sai</span><span><strong>${leftNow}</strong> Chưa làm</span>`;
+        }
+        const unBtn = body.querySelector('[data-qf="unanswered"]');
+        const wrBtn = body.querySelector('[data-qf="wrong"]');
+        if (unBtn) unBtn.textContent = `Chưa làm (${leftNow})`;
+        if (wrBtn) wrBtn.textContent = `Làm sai (${wNow})`;
+      }));
+    };
+
+    renderPractice();
   }
 
   else if (tab === 'qa') {
@@ -333,7 +459,7 @@ function renderDay(main, dayId, tab) {
         `;
       }).join('')}
       <div style="margin-top:20px;display:flex;justify-content:space-between">
-        <a class="btn btn-subtle" href="#/day/${dayId}/theory">Lý thuyết</a>
+        <a class="btn btn-subtle" href="#/day/${dayId}/practice">Flashcards &amp; Trắc nghiệm</a>
         <a class="btn btn-primary" href="#/day/${dayId}/lab">Thực hành Terminal</a>
       </div>
     `;
@@ -855,7 +981,7 @@ function renderQuiz(main) {
         ${!mockIds ? `
           <div class="pills">
             <button class="pill ${dayFilter === 'all' ? 'active' : ''}" data-df="all">Tất cả</button>
-            ${[1, 2, 3, 4, 5].map(d => `<button class="pill ${dayFilter === String(d) ? 'active' : ''}" data-df="${d}">Ngày ${d}</button>`).join('')}
+            ${[1, 2, 3, 4, 5, 6].map(d => `<button class="pill ${dayFilter === String(d) ? 'active' : ''}" data-df="${d}">Ngày ${d}</button>`).join('')}
             <select id="quizStatusSel" class="btn btn-sm btn-subtle" style="margin-left:auto">
               <option value="all" ${statusFilter === 'all' ? 'selected' : ''}>Tất cả</option>
               <option value="unanswered" ${statusFilter === 'unanswered' ? 'selected' : ''}>Chưa làm</option>
