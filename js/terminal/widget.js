@@ -18,10 +18,30 @@ export class TerminalWidget {
     this.scriptOpen = false;
     this.interactiveMode = null;
     this.lines = [];
+    this.fontSize = this._loadFontSize();
     this.lastExplainer = 'Ubuntu 22.04 Live · Gõ <strong>sudo -i</strong> để lên root, <strong>help</strong> để xem lệnh.';
 
     this._bootBanner();
     this.render();
+  }
+
+  _loadFontSize() {
+    try {
+      const v = parseFloat(localStorage.getItem('linux_kma_term_font'));
+      return Number.isFinite(v) ? Math.max(10, Math.min(24, v)) : 13.5;
+    } catch {
+      return 13.5;
+    }
+  }
+
+  setFontSize(px) {
+    const clamped = Math.max(10, Math.min(24, Math.round(px * 2) / 2));
+    this.fontSize = clamped;
+    try { localStorage.setItem('linux_kma_term_font', String(clamped)); } catch {}
+    const wrap = this.container.querySelector('.ubu-term-wrap');
+    if (wrap) wrap.style.setProperty('--term-font-size', `${clamped}px`);
+    const exp = this.container.querySelector('.ubu-explainer');
+    if (exp) exp.innerHTML = `Cỡ chữ Terminal: <strong>${clamped}px</strong> (Ctrl + lăn chuột để chỉnh · Ctrl+0 đặt lại)`;
   }
 
   _bootBanner() {
@@ -184,7 +204,7 @@ export class TerminalWidget {
     ` : '';
 
     this.container.innerHTML = `
-      <div class="ubu-term-wrap">
+      <div class="ubu-term-wrap" style="--term-font-size: ${this.fontSize}px">
         <div class="ubu-header">
           <div class="ubu-head-left">
             <div class="ubu-dots">
@@ -212,6 +232,22 @@ export class TerminalWidget {
 
   _bindEvents() {
     const root = this.container;
+    const wrap = root.querySelector('.ubu-term-wrap');
+    if (wrap) {
+      wrap.addEventListener('wheel', (e) => {
+        if (!e.ctrlKey) return;
+        e.preventDefault();
+        this.setFontSize(this.fontSize + (e.deltaY < 0 ? 1 : -1));
+      }, { passive: false });
+
+      wrap.addEventListener('keydown', (e) => {
+        if (!e.ctrlKey) return;
+        if (e.key === '=' || e.key === '+') { e.preventDefault(); this.setFontSize(this.fontSize + 1); }
+        else if (e.key === '-') { e.preventDefault(); this.setFontSize(this.fontSize - 1); }
+        else if (e.key === '0') { e.preventDefault(); this.setFontSize(13.5); }
+      });
+    }
+
     root.querySelectorAll('[data-act]').forEach(btn => {
       btn.addEventListener('click', () => {
         const act = btn.dataset.act;
