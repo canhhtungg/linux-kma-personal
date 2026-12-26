@@ -14,6 +14,8 @@ export class TerminalWidget {
     this.shell = new UbuntuShell(this.vm);
     this.tall = Boolean(opts.tall);
     this.onCommand = opts.onCommand || null;
+    this.onToggleExpand = opts.onToggleExpand || null;
+    this.expanded = false;
     this.histIdx = 0;
     this.scriptOpen = false;
     this.interactiveMode = null;
@@ -40,8 +42,6 @@ export class TerminalWidget {
     try { localStorage.setItem('linux_kma_term_font', String(clamped)); } catch {}
     const wrap = this.container.querySelector('.ubu-term-wrap');
     if (wrap) wrap.style.setProperty('--term-font-size', `${clamped}px`);
-    const exp = this.container.querySelector('.ubu-explainer');
-    if (exp) exp.innerHTML = `Cỡ chữ Terminal: <strong>${clamped}px</strong> (Ctrl + lăn chuột để chỉnh · Ctrl+0 đặt lại)`;
   }
 
   _bootBanner() {
@@ -219,6 +219,7 @@ export class TerminalWidget {
             <button class="ubu-tbtn ${this.scriptOpen ? 'active' : ''}" data-act="toggle-script">Script</button>
             <button class="ubu-tbtn" data-act="clear">Clear</button>
             <button class="ubu-tbtn" data-act="reset">Khôi phục</button>
+            ${this.onToggleExpand ? `<button class="ubu-tbtn ${this.expanded ? 'active' : ''}" data-act="toggle-expand" title="Mở rộng / Thu gọn Terminal">${this.expanded ? 'Thu gọn' : 'Mở rộng'}</button>` : ''}
           </div>
         </div>
         ${bodyHtml}
@@ -256,6 +257,12 @@ export class TerminalWidget {
         else if (act === 'close-script') { this.scriptOpen = false; this.render(); }
         else if (act === 'clear') { this.lines = []; this.render(); this._scrollBottom(); }
         else if (act === 'reset') this.resetVM();
+        else if (act === 'toggle-expand' && this.onToggleExpand) {
+          this.expanded = !this.expanded;
+          this.onToggleExpand(this.expanded);
+          this.render();
+          this._scrollBottom();
+        }
         else if (act === 'save-script' || act === 'save-run-script') {
           const fname = root.querySelector('.ubu-script-name')?.value.trim() || '/root/bai_thi.sh';
           const body = root.querySelector('.ubu-script-area')?.value || '';

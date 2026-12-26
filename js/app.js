@@ -126,6 +126,45 @@ function stopTimers() {
   if (quizTimerHandle) { clearInterval(quizTimerHandle); quizTimerHandle = null; }
 }
 
+function initSplitResizer(splitEl) {
+  if (!splitEl) return;
+  const handle = splitEl.querySelector('.split-resizer');
+  if (!handle) return;
+  try {
+    const saved = parseFloat(localStorage.getItem('linux_kma_split_pct'));
+    if (Number.isFinite(saved) && saved >= 22 && saved <= 65) {
+      splitEl.style.setProperty('--split-left', `${saved}%`);
+    }
+  } catch {}
+
+  let dragging = false;
+  handle.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    handle.classList.add('dragging');
+    handle.setPointerCapture(e.pointerId);
+    document.body.style.cursor = 'col-resize';
+  });
+  handle.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const rect = splitEl.getBoundingClientRect();
+    const pct = Math.max(22, Math.min(65, ((e.clientX - rect.left) / rect.width) * 100));
+    splitEl.style.setProperty('--split-left', `${pct.toFixed(1)}%`);
+    try { localStorage.setItem('linux_kma_split_pct', pct.toFixed(1)); } catch {}
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    handle.classList.remove('dragging');
+    document.body.style.cursor = '';
+  };
+  handle.addEventListener('pointerup', endDrag);
+  handle.addEventListener('pointercancel', endDrag);
+  handle.addEventListener('dblclick', () => {
+    splitEl.style.setProperty('--split-left', '42%');
+    try { localStorage.removeItem('linux_kma_split_pct'); } catch {}
+  });
+}
+
 // === VIEW 1: HOME ===
 function renderHome(main) {
   main.classList.remove('wide');
@@ -481,13 +520,18 @@ function renderDay(main, dayId, tab) {
   else if (tab === 'lab') {
     let selectedLabId = dayLabs[0]?.id;
     body.innerHTML = `
-      <div class="split-lab">
+      <div class="split-lab" id="daySplit">
         <div class="lab-panel" id="labListPane"></div>
+        <div class="split-resizer" title="Kéo để chỉnh độ rộng (nhấp đúp để đặt lại)"></div>
         <div class="terminal-sticky" id="dayTerminalMount"></div>
       </div>
     `;
 
-    activeTerminal = new TerminalWidget($('#dayTerminalMount', body));
+    const daySplit = $('#daySplit', body);
+    initSplitResizer(daySplit);
+    activeTerminal = new TerminalWidget($('#dayTerminalMount', body), {
+      onToggleExpand: (exp) => daySplit.classList.toggle('term-expanded', exp),
+    });
 
     const renderLabs = (verifyMap = {}) => {
       const pane = $('#labListPane', body);
@@ -674,7 +718,7 @@ function renderExams(main, selectedId = 1) {
       `).join('')}
     </div>
 
-    <div class="split-lab">
+    <div class="split-lab" id="examSplit">
       <div class="lab-panel">
         <div class="card">
           <h3>Câu 1</h3>
@@ -712,11 +756,16 @@ function renderExams(main, selectedId = 1) {
         </div>
       </div>
 
+      <div class="split-resizer" title="Kéo để chỉnh độ rộng (nhấp đúp để đặt lại)"></div>
       <div class="terminal-sticky" id="examTermMount"></div>
     </div>
   `;
 
-  activeTerminal = new TerminalWidget($('#examTermMount', main));
+  const examSplit = $('#examSplit', main);
+  initSplitResizer(examSplit);
+  activeTerminal = new TerminalWidget($('#examTermMount', main), {
+    onToggleExpand: (exp) => examSplit.classList.toggle('term-expanded', exp),
+  });
 
   $$('[data-ex]', main).forEach(p => p.addEventListener('click', () => {
     location.hash = `#/exam/${p.dataset.ex}`;

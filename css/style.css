@@ -558,15 +558,49 @@ tbody tr:last-child td { border-bottom: none; }
 .check-item input { margin-top: 4px; accent-color: var(--accent); width: 15px; height: 15px; }
 .check-item.done span { text-decoration: line-through; color: var(--text-secondary); }
 
-/* Split-pane Lab + Ubuntu Terminal */
+/* Split-pane Lab + Ubuntu Terminal (draggable & expandable) */
 .split-lab {
+  --split-left: 42%;
   display: grid;
-  grid-template-columns: minmax(300px, 42%) minmax(0, 58%);
-  gap: 18px;
+  grid-template-columns: minmax(260px, var(--split-left)) 12px minmax(340px, 1fr);
+  gap: 4px;
   align-items: start;
 }
-.lab-panel { max-height: calc(100vh - 160px); overflow-y: auto; padding-right: 4px; }
-.terminal-sticky { position: sticky; top: 70px; }
+.split-lab.term-expanded {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+.split-lab.term-expanded .split-resizer { display: none; }
+.split-lab.term-expanded .terminal-sticky { order: -1; position: static; }
+.split-lab.term-expanded .lab-panel { max-height: none; overflow: visible; }
+.split-lab.term-expanded .ubu-screen { height: 540px; }
+
+.split-resizer {
+  width: 12px;
+  align-self: stretch;
+  min-height: 440px;
+  cursor: col-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  touch-action: none;
+}
+.split-resizer::after {
+  content: "";
+  width: 3px;
+  height: 44px;
+  border-radius: 99px;
+  background: var(--hairline-strong);
+  transition: background 0.14s, height 0.14s;
+}
+.split-resizer:hover::after,
+.split-resizer.dragging::after {
+  background: var(--accent);
+  height: 72px;
+}
+.lab-panel { max-height: calc(100vh - 160px); overflow-y: auto; padding-right: 4px; min-width: 0; }
+.terminal-sticky { position: sticky; top: 70px; min-width: 0; }
 
 .lab-card {
   background: var(--surface);
@@ -650,7 +684,8 @@ tbody tr:last-child td { border-bottom: none; }
   .app-shell.mobile-open .sidebar { transform: translateX(0); }
   .app-shell.sidebar-collapsed .sidebar { width: var(--sidebar-w); }
   .content { padding: 20px 16px 40px; }
-  .split-lab { grid-template-columns: 1fr; }
+  .split-lab { grid-template-columns: 1fr; gap: 14px; }
+  .split-resizer { display: none; }
   .lab-panel { max-height: none; overflow: visible; }
   .terminal-sticky { position: static; }
   .metric-strip { grid-template-columns: repeat(2, 1fr); }
