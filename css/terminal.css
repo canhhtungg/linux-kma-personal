@@ -1,0 +1,205 @@
+/* Ubuntu 22.04 GNOME Terminal authentic styling */
+.ubu-term-wrap {
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid #4a2340;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  background: #300a24;
+  color: #eeeeec;
+  display: flex;
+  flex-direction: column;
+}
+.ubu-term-wrap.slate {
+  background: #0d1117;
+  border-color: #30363d;
+}
+
+.ubu-titlebar {
+  background: #2c2c2c;
+  color: #e5e5e5;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  border-bottom: 1px solid #1e1e1e;
+  user-select: none;
+}
+.ubu-title-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ubu-title-text { font-family: var(--font-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ubu-win-btns { display: flex; gap: 6px; }
+.ubu-win-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.ubu-dot-min { background: #555; }
+.ubu-dot-max { background: #555; }
+.ubu-dot-close { background: #e95420; }
+
+.ubu-toolbar {
+  background: #241220;
+  padding: 5px 10px;
+  border-bottom: 1px solid #461e3b;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+}
+.ubu-term-wrap.slate .ubu-toolbar { background: #161b22; border-bottom-color: #30363d; }
+
+.ubu-tbtn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.ubu-tbtn:hover { background: rgba(255, 255, 255, 0.16); }
+.ubu-tbtn.active { background: #e95420; border-color: #e95420; color: #fff; }
+
+.ubu-screen {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.45;
+  padding: 10px 12px;
+  height: 430px;
+  overflow-y: auto;
+  cursor: text;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.ubu-screen.tall { height: 540px; }
+
+.ubu-line { margin: 0; min-height: 1.4em; }
+.ubu-prompt-user { color: #8ae234; font-weight: 700; }
+.ubu-prompt-root { color: #ef2929; font-weight: 700; }
+.ubu-prompt-colon { color: #eeeeec; }
+.ubu-prompt-cwd { color: #729fcf; font-weight: 700; }
+.ubu-out-err { color: #ff7b72; }
+.ubu-out-ok { color: #8ae234; }
+.ubu-out-warn { color: #fce94f; }
+.ubu-out-dir { color: #729fcf; font-weight: 700; }
+.ubu-out-exec { color: #8ae234; font-weight: 700; }
+.ubu-out-muted { color: #babdb6; }
+
+.ubu-input-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  margin-top: 2px;
+}
+.ubu-input-prefix { flex-shrink: 0; white-space: pre; }
+.ubu-input {
+  flex: 1;
+  min-width: 40px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #eeeeec;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.45;
+  caret-color: #e95420;
+  padding: 0;
+}
+
+/* Interactive editor overlay (vi / nano) */
+.ubu-editor-pane {
+  background: #1b0716;
+  border-top: 1px solid #4a2340;
+  display: flex;
+  flex-direction: column;
+  height: 430px;
+  font-family: var(--font-mono);
+}
+.ubu-screen.tall + .ubu-editor-pane { height: 540px; }
+.ubu-term-wrap.slate .ubu-editor-pane { background: #0d1117; border-top-color: #30363d; }
+
+.ubu-ed-head {
+  background: #3d1d34;
+  color: #fff;
+  padding: 4px 10px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+.ubu-ed-textarea {
+  flex: 1;
+  background: transparent;
+  color: #eeeeec;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.ubu-ed-status {
+  background: #222;
+  color: #fce94f;
+  padding: 4px 10px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ubu-ed-cmd {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  flex: 1;
+}
+
+/* Script Drawer */
+.ubu-script-drawer {
+  background: #1d1019;
+  border-top: 1px solid #4a2340;
+  padding: 8px 10px;
+}
+.ubu-term-wrap.slate .ubu-script-drawer { background: #13171f; border-top-color: #30363d; }
+.ubu-script-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+.ubu-script-name {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  width: 210px;
+}
+.ubu-script-area {
+  width: 100%;
+  height: 145px;
+  background: #120810;
+  color: #e6edf3;
+  border: 1px solid #4a2340;
+  border-radius: 5px;
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.45;
+  resize: vertical;
+  outline: none;
+}
+
+/* Live Explainer footer */
+.ubu-explainer {
+  background: #210e1c;
+  border-top: 1px solid #461e3b;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #d3d7cf;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.ubu-term-wrap.slate .ubu-explainer { background: #161b22; border-top-color: #30363d; }
+.ubu-explainer strong { color: #fce94f; }
