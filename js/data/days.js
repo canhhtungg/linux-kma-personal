@@ -26,7 +26,7 @@ export const DAYS = [
     load: 'NHẸ',
     loadColor: 'green',
     duration: '1.5–2h',
-    examRefs: ['Đề 1-C1', 'Đề 2-C1', 'Đề 3-C1', 'Đề 4-C1', 'Đề 5-C1/C2', 'Đề 6-C2', 'Đề 7-C1'],
+    examRefs: ['Đề 1–7 (C1)', 'KTHP De 1.0–3.2 (OSI, NukeViet)'],
     theoryHtml: `
       <div class="card">
         <h2>1. Copyright vs Copyleft (Đề 1 – C1)</h2>
@@ -55,10 +55,11 @@ export const DAYS = [
       </div>
 
       <div class="card">
-        <h2>3. Tiêu chí OSI, NukeViet 3.0 &amp; So sánh Giấy phép (Đề 2, 3, 5 – C1)</h2>
+        <h2>3. Tổ chức OSI, NukeViet 3.0 &amp; So sánh Giấy phép (Đề 2, 3, 5; KTHP De 1.1, 2, 3.0)</h2>
         <ul class="clean-list">
-          <li><strong>OSI — Free Redistribution (Đề 2-C1):</strong> Giấy phép không hạn chế việc bán hay cho tặng phần mềm (kể cả đóng gói chung phần mềm khác) và không đòi tiền bản quyền (royalty) cho việc phân phối lại.</li>
-          <li><strong>NukeViet 3.0 (Đề 3-C1):</strong> Phát hành theo giấy phép <strong>GNU GPL</strong>.</li>
+          <li><strong>Mục đích tổ chức OSI (Open Source Initiative — KTHP De 1.1, 2, 3.0):</strong> Duy trì 10 tiêu chí định nghĩa nguồn mở (OSD), thẩm định &amp; phê duyệt giấy phép mã nguồn mở, thúc đẩy cộng đồng và chuẩn hóa sử dụng PMMNM.</li>
+          <li><strong>Tiêu chí Free Redistribution (Đề 2-C1, KTHP De 3.1):</strong> Không hạn chế việc bán hay cho tặng phần mềm (kể cả đóng gói chung phần mềm khác) và không đòi tiền bản quyền (royalty) khi phân phối lại.</li>
+          <li><strong>NukeViet 3.0 (Đề 3-C1, KTHP De 1.0, 3.2):</strong> Phát hành theo giấy phép <strong>GNU GPL</strong>.</li>
         </ul>
         <div class="table-wrap">
           <table>
@@ -103,13 +104,14 @@ export const DAYS = [
             </tbody>
           </table>
         </div>
-        <div class="note"><strong>Môi trường thi Live:</strong> Ubuntu Live lên root bằng <code>sudo -i</code> · Fedora Live dùng <code>su</code> / <code>su root</code> · Chạy script: <code>#!/bin/bash</code> + <code>chmod +x file.sh</code> + <code>./file.sh</code>.</div>
+        <div class="note"><strong>Thực hành trên Ubuntu Live:</strong> Lên root bằng <code>sudo -i</code> · Chạy script: <code>#!/bin/bash</code> + <code>chmod +x file.sh</code> + <code>./file.sh</code>.</div>
       </div>
     `,
     flashcards: [
       { front: 'Copyright vs Copyleft?', back: 'Copyright là quyền tác giả (dùng cho cả nguồn mở & đóng). Copyleft dùng chính luật bản quyền để đảm bảo bản phái sinh khi phân phối phải giữ quyền tự do (vd: GNU GPL).' },
       { front: 'GPL có bắt buộc công khai khi sửa dùng nội bộ không? Có được bán không?', back: 'KHÔNG bắt buộc công khai khi chỉ sửa dùng riêng/nội bộ. Chỉ bắt buộc kèm mã nguồn khi phân phối. GPL cho phép bán bản sao.' },
       { front: 'NukeViet 3.0 dùng giấy phép nào?', back: 'GNU GPL (General Public License).' },
+      { front: 'Mục đích hoạt động của tổ chức OSI? (KTHP De 1.1, 2, 3.0)', back: 'Duy trì 10 tiêu chí định nghĩa nguồn mở (OSD), thẩm định/phê duyệt giấy phép nguồn mở, bảo vệ và thúc đẩy cộng đồng PMMNM.' },
       { front: 'Tiêu chí OSI "Free Redistribution"?', back: 'Không hạn chế ai bán hoặc cho tặng phần mềm (kể cả gộp với phần mềm khác), không đòi royalty/phí phân phối lại.' },
       { front: 'Đề 7-C1: Phần mềm mở miễn phí chạy app Windows trên Ubuntu?', back: 'Wine và PlayOnLinux (CrossOver là bản thương mại có dùng thử).' },
       { front: 'head -10 / tail -20 / tail -f?', back: '10 dòng đầu / 20 dòng cuối / theo dõi ghi mới theo thời gian thực (KHÔNG phải ký tự).' },
@@ -139,24 +141,27 @@ export const DAYS = [
     load: 'NẶNG',
     loadColor: 'red',
     duration: '3–4h',
-    examRefs: ['Đề 1-C2/C3', 'Đề 2-C3', 'Đề 3-C2', 'Đề 4-C2/C3', 'Đề 5-C3', 'Đề 7-C3', 'Đề 8-C1'],
+    examRefs: ['Đề 1–8 (User/FHS)', 'KTHP De 1.1/3.0 (/boot, /etc, /lib)', 'Đề 30p #1, #2, #6'],
     theoryHtml: `
       <div class="card">
-        <h2>1. 6 thư mục FHS thi trực tiếp + 13 thư mục mở rộng (Đề 3, 4, 8)</h2>
+        <h2>1. 9 thư mục FHS thi trực tiếp (K16 + KTHP 2025–2026)</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Thư mục nóng (Ưu tiên)</th><th>Chức năng chính xác</th></tr></thead>
             <tbody>
               <tr><td><code>/bin/</code></td><td>File thực thi nhị phân cơ bản cho mọi user (<code>ls</code>, <code>cp</code>, <code>mv</code>, <code>cat</code>, <code>bash</code>).</td></tr>
-              <tr><td><code>/sbin/</code></td><td>Lệnh quản trị hệ thống, thường dùng bởi <code>root</code> (<code>fdisk</code>, <code>mkfs</code>, <code>ifconfig</code>).</td></tr>
+              <tr><td><code>/sbin/</code></td><td>Lệnh quản trị hệ thống, thường chỉ dành cho <code>root</code> (<code>fdisk</code>, <code>mkfs</code>, <code>ifconfig</code>).</td></tr>
               <tr><td><code>/dev/</code></td><td>File thiết bị đại diện phần cứng (<code>/dev/sda1</code>, <code>/dev/sr0</code>, <code>/dev/null</code>).</td></tr>
               <tr><td><code>/home/</code></td><td>Thư mục cá nhân của từng user thường (<code>/home/U1</code>). <em>(Không phải file cấu hình!)</em></td></tr>
-              <tr><td><code>/tmp/</code></td><td>Tệp tạm thời dùng chung (quyền <code>1777</code> có Sticky bit), có thể bị dọn khi khởi động lại.</td></tr>
+              <tr><td><code>/tmp/</code></td><td>Tệp tạm dùng chung (quyền <code>1777</code> có Sticky bit), có thể bị dọn khi khởi động lại.</td></tr>
               <tr><td><code>/var/</code></td><td>Dữ liệu biến đổi khi hệ thống chạy: log (<code>/var/log</code>), mail, cache, spool, web.</td></tr>
+              <tr><td><code>/boot/</code></td><td><strong>(KTHP De 1.1, 3.0)</strong> Chứa file khởi động hệ điều hành: kernel (<code>vmlinuz</code>), <code>initrd</code>/<code>initramfs</code>, cấu hình GRUB.</td></tr>
+              <tr><td><code>/etc/</code></td><td><strong>(KTHP De 1.1, 3.0)</strong> Chứa các file cấu hình hệ thống &amp; dịch vụ (<code>passwd</code>, <code>shadow</code>, <code>fstab</code>, <code>inittab</code>).</td></tr>
+              <tr><td><code>/lib/</code></td><td><strong>(KTHP De 1.1, 3.0)</strong> Thư viện chia sẻ (<code>*.so</code>) cho lệnh trong <code>/bin</code>, <code>/sbin</code> và kernel modules (<code>/lib/modules</code>).</td></tr>
             </tbody>
           </table>
         </div>
-        <p style="margin:6px 0 0"><strong>Nhóm bổ sung:</strong> <code>/root</code> (home của root) · <code>/boot</code> (kernel, initrd, GRUB) · <code>/etc</code> (cấu hình) · <code>/lib</code> (thư viện dùng chung) · <code>/usr</code> (chương trình &amp; tài liệu user) · <code>/opt</code> (phần mềm bên thứ ba) · <code>/mnt</code> (mount tạm thủ công) · <code>/media</code> (mount tự động USB/CD) · <code>/proc</code> (giao diện filesystem ảo của kernel về tiến trình/hệ thống) · <code>/sys</code> (giao diện ảo thiết bị/driver kernel) · <code>/srv</code> (dữ liệu dịch vụ) · <code>/lost+found</code> (file khôi phục bởi <code>fsck</code>). <a href="#/fhs" style="color:var(--accent)">Mở Cây FHS tương tác →</a></p>
+        <p style="margin:6px 0 0"><strong>Nhóm bổ sung:</strong> <code>/root</code> (home của root) · <code>/usr</code> (chương trình &amp; tài liệu user) · <code>/opt</code> (phần mềm bên thứ ba) · <code>/mnt</code> (mount tạm thủ công) · <code>/media</code> (mount tự động USB/CD) · <code>/proc</code> (giao diện filesystem ảo của kernel về tiến trình/hệ thống) · <code>/sys</code> (giao diện ảo thiết bị/driver kernel) · <code>/srv</code> (dữ liệu dịch vụ) · <code>/lost+found</code> (file khôi phục bởi <code>fsck</code>). <a href="#/fhs" style="color:var(--accent)">Mở Cây FHS →</a></p>
       </div>
 
       <div class="card">
@@ -181,7 +186,7 @@ usermod -L u1 / usermod -U u1  # Khóa / mở xác thực mật khẩu
 gpasswd -a u1 g1 / -d u1 g1    # Thêm / bỏ thành viên nhóm phụ
 groupmod -n moi cu ; groupdel g1 ; userdel -r u1 ; who ; w
 su - U1 -c "mkdir -p ~/KMA_U1" # Chạy lệnh với quyền U1 trong script</code></pre>
-        <div class="note note-warn"><strong>Bẫy Đề 2-C3:</strong> Thành viên nhóm <code>root</code> khác với <code>UID 0</code>. <code>/</code> có quyền <code>drwxr-xr-x</code> (<code>root:root</code>), nhóm <code>root</code> chỉ có <code>r-x</code> (không có <code>w</code>) nên <code>U3</code> không xóa được <code>/KMA2</code>.<br><strong>Bẫy Đề 4-C3 (A03):</strong> Ảnh đề yêu cầu mật khẩu <strong><code>abc@123</code></strong> (bản text cũ chép nhầm <code>abc2123</code>).</div>
+        <div class="note note-warn"><strong>Bẫy Đề 2-C3:</strong> Thành viên nhóm <code>root</code> khác <code>UID 0</code>; <code>/</code> có quyền <code>755</code> (<code>root:root</code>) nên nhóm <code>root</code> thiếu quyền <code>w</code> để xóa <code>/KMA2</code>.<br><strong>Bẫy Đề 4-C3 (A03):</strong> Ảnh đề yêu cầu mật khẩu <strong><code>abc@123</code></strong>.<br><strong>Bẫy Đề 30p (#1, #2, #6):</strong> Đổi home sang <code>/KMA/U1</code> và xóa home cũ dùng <code>mkdir -p /KMA &amp;&amp; usermod -d /KMA/U1 -m U1</code>; trước khi <code>su - U1</code> tạo thư mục con trong <code>/KMA</code> phải cấp quyền (<code>chown U1:G1 /KMA</code>).</div>
       </div>
     `,
     flashcards: [
@@ -217,7 +222,7 @@ su - U1 -c "mkdir -p ~/KMA_U1" # Chạy lệnh với quyền U1 trong script</co
     load: 'NHẸ',
     loadColor: 'green',
     duration: '2–2.5h',
-    examRefs: ['Đề 4-C4', 'Đề 5-C4', 'Đề 6-C3', 'Đề 7-C2/C4', 'Đề 8-C2'],
+    examRefs: ['Đề 4–8 (Quyền/Nén)', 'KTHP De 2/3.1 (/etc/inittab)', 'Đề 30p #2, #3'],
     theoryHtml: `
       <div class="card">
         <h2>1. Quyền r / w / x trên File vs Thư mục &amp; chmod (Đề 7, 8 – C2)</h2>
@@ -264,7 +269,11 @@ su - U1 -c "mkdir -p ~/KMA_U1" # Chạy lệnh với quyền U1 trong script</co
             </tbody>
           </table>
         </div>
-        <div class="note note-warn"><strong>Bẫy Đề 5-C4 (A13):</strong> Đề yêu cầu hiển thị danh mục tiến trình → dùng <strong><code>ps aux</code> đầy đủ</strong> (không cắt <code>head -20</code>). Với quyền <code>User123</code> và <code>G123</code>: có thể <code>chgrp G123</code> + <code>chmod 750</code> (giữ owner <code>root</code>) hoặc <code>chown User123:G123</code> + <code>chmod 550</code> — nêu rõ cách hiểu.</div>
+        <div class="note note-warn"><strong>Bẫy đề mới KTHP &amp; 30p:</strong><br>
+        • <strong>Đề 30p #2 (Khóa quyền chính chủ):</strong> Muốn <code>U2</code> <em>không</em> truy cập được file do chính <code>U2</code> tạo, chỉ <code>chmod 000</code> là <strong>chưa đủ</strong> (vì owner tự <code>chmod 600</code> mở lại được) → phải <code>chown root:root file &amp;&amp; chmod 700 file</code>.<br>
+        • <strong>Đề 30p #3 (<code>vi</code> trên file <code>555</code>):</strong> Sau <code>chmod 555</code> (bỏ <code>w</code>), tài khoản <code>root</code> vẫn ép lưu trong <code>vi</code> bằng <strong><code>:wq!</code></strong> (quên <code>!</code> báo <code>E45: 'readonly' option is set</code>).<br>
+        • <strong>KTHP De 2 &amp; De 3.1:</strong> Đổi pass <code>root</code> (<code>echo "root:87654321" | chpasswd</code>), copy <code>/etc/inittab</code> vào <code>/KMA_MM</code>, sửa bằng <code>vi</code> thêm dòng cuối <code>"abcd"</code> (<code>G</code> → <code>o</code> → <code>abcd</code> → <code>Esc</code> → <code>:wq</code>) rồi sao lưu <code>tar -czvf /KMA_MM_backup.tar.gz /KMA_MM</code>. <em>(Ubuntu dùng <code>systemd</code> có thể chưa có sẵn <code>/etc/inittab</code> → kiểm tra trước.)</em><br>
+        • <strong>Đề 5-C4 (A13):</strong> Dùng <strong><code>ps aux</code> đầy đủ</strong> (không cắt <code>head -20</code>).</div>
       </div>
     `,
     flashcards: [
@@ -273,6 +282,8 @@ su - U1 -c "mkdir -p ~/KMA_U1" # Chạy lệnh với quyền U1 trong script</co
       { front: 'Sticky bit cho phép ai xóa file trong /tmp?', back: 'Chỉ chủ tệp, chủ thư mục hoặc root (vẫn cần thỏa quyền truy cập thư mục).' },
       { front: 'umask 022 và umask 077 cho quyền tạo mới bao nhiêu?', back: '022 → file 644, dir 755. 077 → file 600, dir 700. umask KHÔNG đổi quyền file đã tồn tại.' },
       { front: 'Phím lưu & thoát trong vi, nano và cat >?', back: 'vi: Esc rồi :wq (:q! hủy). nano: Ctrl+O lưu, Ctrl+X thoát. cat >: Ctrl+D kết thúc (Ctrl+Z chỉ tạm dừng job).' },
+      { front: 'Muốn khóa KHÔNG cho owner U2 truy cập file của chính U2 thì chỉ chmod 000 có đủ không? (Đề 30p #2)', back: 'KHÔNG đủ — vì owner vẫn có quyền chạy chmod 600 mở lại! Phải đổi chủ sở hữu: chown root:root file && chmod 700 file.' },
+      { front: 'File đã chmod 555 (không có w), root sửa và lưu bằng vi thế nào? (Đề 30p #3)', back: 'Dùng :wq! để ép ghi đè bằng quyền root (nếu gõ :wq thiếu dấu ! sẽ báo lỗi readonly E45).' },
       { front: 'gzip -k và tar -czvf khác gì tar -cvf?', back: 'gzip -k nén 1 file giữ gốc; tar -czvf đóng gói + nén gzip cả thư mục; tar -cvf chỉ đóng gói chưa nén.' },
     ],
     qa: [
@@ -281,14 +292,15 @@ su - U1 -c "mkdir -p ~/KMA_U1" # Chạy lệnh với quyền U1 trong script</co
       { id: 'd3-q3', q: 'umask 077 có làm file cũ 644 đổi thành 600 không? Vì sao file mới không tự có x?', a: 'Không — umask chỉ áp dụng khi tạo mới (đổi file cũ dùng chmod). File mới yêu cầu quyền gốc 666 nên mask không thể thêm bit x.' },
       { id: 'd3-q4', q: 'Trong vi dùng :q! mất gì? Vì sao Ctrl+Z không kết thúc cat > file?', a: ':q! hủy các thay đổi chưa lưu của phiên hiện tại. Ctrl+Z gửi tín hiệu tạm dừng job đưa về shell, còn Ctrl+D gửi EOF mới kết thúc nhập chuẩn.' },
       { id: 'd3-q5', q: 'Tại sao không dùng gzip trực tiếp cho thư mục /KMA? Khác nhau giữa -z và -j của tar?', a: 'gzip chỉ nén từng file đơn lẻ, muốn nén thư mục phải đóng gói bằng tar trước. -z nén bằng gzip (.tar.gz), -j nén bằng bzip2 (.tar.bz2).' },
+      { id: 'd3-q6', q: 'Tại sao chỉ chmod 000 chưa chặn được hoàn toàn chủ sở hữu U2 mở lại file? (Đề 30p #2)', a: 'Vì quyền sở hữu cho phép owner tự chạy chmod 600/700 để khôi phục quyền truy cập. Để chặn tuyệt đối U2, root phải đổi owner (chown root:root file) kết hợp chmod 700.' },
     ],
     checklist: [
       'Nhẩm ngay quyền số: 755, 744, 770, 664, 550, 600, 1777 + giải thích go+r / u-w / a-x',
-      'Pass Lab 3.1 (Đề 4-C4: U25 sửa & đổi tên), Lab 3.2 (Đề 5-C4: User123/G123 + full ps aux)',
+      'Pass Lab 3.1 (Đề 4-C4: U25), Lab 3.2 (Đề 5-C4: User123/G123 + full ps aux)',
       'Pass Lab 3.3 (Đề 6-C3: editor + >> + kma...gz2), Lab 3.4 (Đề 7-C4: user456 → 789user)',
-      'Pass Lab 3.5: thực hành trực tiếp vi, cat > (Ctrl+D) và umask 022/077 trên Terminal',
+      'Pass Lab 3.5 (vi, cat >, umask 022/077) & Lab 3.6 (KTHP De 2/3.1: pass root, /etc/inittab, backup /KMA_MM)',
     ],
-    labIds: ['lab-3-1', 'lab-3-2', 'lab-3-3', 'lab-3-4', 'lab-3-5'],
+    labIds: ['lab-3-1', 'lab-3-2', 'lab-3-3', 'lab-3-4', 'lab-3-5', 'lab-3-6'],
   },
   {
     id: 4,
@@ -297,7 +309,7 @@ su - U1 -c "mkdir -p ~/KMA_U1" # Chạy lệnh với quyền U1 trong script</co
     load: 'NẶNG',
     loadColor: 'red',
     duration: '3–4h',
-    examRefs: ['Đề 1-C4', 'Đề 2-C2/C4', 'Đề 3-C3', 'Đề 6-C1', 'Đề 8-C3'],
+    examRefs: ['Đề 1, 2, 3, 6, 8', 'KTHP De 1.1 & 3.2 (7 lệnh đĩa, USB .rpm)'],
     theoryHtml: `
       <div class="card">
         <h2>1. Phân vùng khi cài Linux &amp; Primary / Extended / Logical (Đề 2-C2; Đề 6-C1 — A08)</h2>
@@ -315,9 +327,28 @@ su - U1 -c "mkdir -p ~/KMA_U1" # Chạy lệnh với quyền U1 trong script</co
           <li><strong><code>umount</code>:</strong> Hủy gắn kết và đồng bộ dữ liệu đệm xuống đĩa. <strong>Không tự đóng tệp đang mở</strong> — nếu còn tiến trình mở tệp hoặc shell đang đứng (<code>cwd</code>) trong mount point sẽ báo <code>target is busy</code>. Tệp đã ghi vào thiết bị vẫn nằm trên thiết bị đó.</li>
           <li><strong><code>mount -o ro</code>:</strong> Gắn chỉ đọc ở mức filesystem — ngay cả <strong><code>root</code></strong> cũng bị báo <code>Read-only file system</code> khi ghi/xóa.</li>
           <li><strong><code>rsync</code>:</strong> Bỏ qua tệp chưa đổi theo kích thước/thời gian sửa (<code>mtime</code>); <code>-a</code> giữ thuộc tính &amp; đệ quy. Hai đường dẫn local mặc định dùng <strong>whole-file</strong>; muốn giữ phần truyền dở cần tùy chọn như <code>--partial</code>.</li>
-          <li><strong>Filesystem:</strong> <code>ext4</code> (mặc định, có journaling), <code>ext2</code> (cũ, không journaling), <code>iso9660</code> (CD-ROM/ISO, chỉ đọc).</li>
+          <li><strong>Filesystem:</strong> Linux dùng <code>ext2/3/4</code> (<code>ext3/4</code> có journaling), <code>XFS</code>, <code>JFS</code>; Windows dùng <code>FAT</code>, <code>NTFS</code>, <code>exFAT</code>, <code>ReFS</code>; CD-ROM dùng <code>iso9660</code>. Phân vùng GPT dùng <code>gdisk</code>/<code>parted</code>.</li>
         </ul>
-        <div class="note note-danger"><strong>An toàn phòng thi (A10):</strong> Kiểm tra <code>lsblk -f</code>, <code>findmnt</code> trước khi <code>mkfs</code>. Luôn dừng nếu <code>mkfs</code>/<code>mount</code> lỗi (<code>|| exit 1</code>) — không ghi file vào mount point khi mount thất bại. Trong Terminal này có sẵn đĩa phụ <code>/dev/sdb1</code> (Primary), <code>/dev/sdb5</code> (Logical) và CD-ROM <code>/dev/sr0</code>.</div>
+        <div class="note note-danger"><strong>An toàn phòng thi (A10):</strong> Kiểm tra <code>lsblk -f</code>, <code>findmnt</code> trước khi <code>mkfs</code>. Luôn dừng nếu <code>mkfs</code>/<code>mount</code> lỗi (<code>|| exit 1</code>). Trong Terminal có sẵn đĩa phụ <code>/dev/sdb1</code> (Primary), <code>/dev/sdb5</code> (Logical) và CD-ROM <code>/dev/sr0</code>.</div>
+      </div>
+
+      <div class="card">
+        <h2>3. Bổ sung KTHP 2025–2026: 7 lệnh đĩa &amp; Cài .rpm từ USB (De 1.1, De 3.2)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Lệnh</th><th>Chức năng phân biệt nhanh (KTHP De 1.1 &amp; 3.2)</th></tr></thead>
+            <tbody>
+              <tr><td><code>cfdisk</code></td><td>Phân vùng đĩa giao diện bán đồ họa (<em>đề gốc hay in nhầm <code>#cdisk</code></em>).</td></tr>
+              <tr><td><code>parted</code></td><td>Quản lý/tạo/thay đổi kích thước phân vùng hỗ trợ cả MBR và GPT (&gt;2TB).</td></tr>
+              <tr><td><code>df</code></td><td>Xem dung lượng đã dùng/còn trống của các filesystem <strong>đã mount</strong>.</td></tr>
+              <tr><td><code>pydf</code></td><td>Phiên bản <code>df</code> viết bằng Python có thanh màu trực quan (cần cài thêm).</td></tr>
+              <tr><td><code>lsblk</code></td><td>Liệt kê cây toàn bộ thiết bị khối &amp; phân vùng (kể cả <strong>chưa mount</strong>).</td></tr>
+              <tr><td><code>blkid</code></td><td>Hiển thị <code>UUID</code>, <code>LABEL</code> và loại hệ thống tệp (<code>TYPE</code>) của phân vùng.</td></tr>
+              <tr><td><code>hwinfo</code></td><td>Kiểm tra chi tiết thông tin phần cứng toàn máy (<code>hwinfo --disk --short</code>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note"><strong>Cài gói <code>.rpm</code> từ USB trên Live Mode (KTHP De 3.2):</strong> Kết nối USB vào VMware → <code>lsblk</code> tìm phân vùng USB (vd <code>/dev/sdb1</code>) → <code>mkdir -p /mnt/usb &amp;&amp; mount /dev/sdb1 /mnt/usb</code> → <code>rpm -ivh /mnt/usb/ten_goi.rpm</code> (hoặc <code>rpm -Uvh</code> / <code>dnf localinstall</code>).</div>
       </div>
     `,
     flashcards: [
@@ -326,6 +357,8 @@ su - U1 -c "mkdir -p ~/KMA_U1" # Chạy lệnh với quyền U1 trong script</co
       { front: 'Thư mục mount point có dữ liệu sẵn thì sao khi mount và umount (A09)?', back: 'Dữ liệu cũ tạm bị che trong thời gian mount và sẽ lộ lại nguyên vẹn khi umount thành công.' },
       { front: 'Khi nào umount báo target is busy?', back: 'Khi còn tiến trình mở tệp hoặc terminal đang đứng (cd) bên trong thư mục mount point. Phải cd / và đóng tệp trước.' },
       { front: 'Vì sao mount -o ro mạnh hơn chmod?', back: 'Khóa chỉ đọc ở mức filesystem: ngay cả tài khoản root cũng không ghi/xóa được.' },
+      { front: 'Phân biệt nhanh 7 lệnh: cfdisk, parted, df, pydf, lsblk, blkid, hwinfo? (KTHP De 1.1, 3.2)', back: 'cfdisk/parted: phân vùng (parted hỗ trợ GPT); df/pydf: dung lượng filesystem đã mount (pydf có màu); lsblk: cây thiết bị khối kể cả chưa mount; blkid: UUID & TYPE; hwinfo: chi tiết phần cứng.' },
+      { front: 'Các bước cài gói .rpm từ USB trên Live Mode? (KTHP De 3.2)', back: 'Connect USB trên VMware → lsblk tìm /dev/sdb1 → mkdir -p /mnt/usb && mount /dev/sdb1 /mnt/usb → rpm -ivh /mnt/usb/goi.rpm (hoặc dnf localinstall).' },
       { front: 'rsync local mặc định dùng delta hay whole-file (A11)?', back: 'Bỏ qua file không đổi theo size/mtime; khi cần cập nhật giữa 2 đường dẫn local mặc định dùng whole-file. Muốn giữ phần truyền dở cần --partial.' },
     ],
     qa: [
@@ -351,7 +384,7 @@ su - U1 -c "mkdir -p ~/KMA_U1" # Chạy lệnh với quyền U1 trong script</co
     load: 'TB',
     loadColor: 'amber',
     duration: '2.5–3h',
-    examRefs: ['Đề 3-C4', 'Đề 4-C4', 'Đề 5-C4', 'Đề 6-C4', 'Đề 8-C4'],
+    examRefs: ['Đề 3, 4, 5, 6, 8', 'KTHP De 1.0 (/28) & De 2 (ps/top/htop)', 'Đề 30p #5, #6'],
     theoryHtml: `
       <div class="card">
         <h2>1. Mạng IPv4, MTU &amp; Bẫy Đề 3-C4 (A04, A05)</h2>
@@ -359,7 +392,8 @@ su - U1 -c "mkdir -p ~/KMA_U1" # Chạy lệnh với quyền U1 trong script</co
           <li><strong>Phân lớp IPv4:</strong> Lớp A (<code>1–126</code>, <code>/8</code>) · Lớp B (<code>128–191</code>, <code>/16</code>) · Lớp C (<code>192–223</code>, <code>/24</code>) · Loopback <code>127.0.0.1</code> (card <code>lo</code>).</li>
           <li><strong>MTU:</strong> Kích thước tối đa của gói dữ liệu tầng mạng (payload) truyền qua giao diện không phân mảnh (Ethernet thường <code>1500</code>, không cộng header/trailer Ethernet; PPPoE thường <code>1492</code>).</li>
           <li><strong>Kiểm tra thông mạng (A04):</strong> <code>ping -c 4 127.0.0.1</code> chỉ kiểm tra loopback; để chứng minh thông LAN/máy vật lý phải <code>ip -br address</code>, <code>ip route</code> và <code>ping -c 4 &lt;IP_LAN&gt;</code>.</li>
-          <li><strong>Lưu ý <code>192.168.1.200/30</code> (A05):</strong> Theo chia subnet, <code>.200</code> là địa chỉ mạng, <code>.201–.202</code> là host, <code>.203</code> là broadcast. Linux từ 5.14 có thể cho gán <code>.200</code>, nhưng cần chú thích điểm bất thường này khi vấn đáp.</li>
+          <li><strong>Lưu ý subnet (A05 &amp; KTHP De 1.0):</strong> Đề K16 ghi <code>192.168.1.200/30</code> (<code>255.255.255.252</code> — <code>.200</code> là địa chỉ mạng, <code>.201–.202</code> host, <code>.203</code> broadcast; Linux ≥5.14 vẫn cho gán nhưng cần chú thích). KTHP <code>De 1.0</code> đổi sang <code>/28</code> (<code>255.255.255.240</code>).</li>
+          <li><strong>Kích hoạt / tạm ngắt mạng (Đề 30p #5, #6):</strong> Xem nhanh IP cục bộ: <code>hostname -I</code>. Bật/tắt dịch vụ mạng: <code>/etc/init.d/network start|stop|restart</code> (hệ cũ) hoặc <code>systemctl restart NetworkManager</code>, tạm ngắt card: <code>ifconfig ens33 down</code>.</li>
         </ul>
       </div>
 
@@ -386,7 +420,8 @@ su - U1 -c "mkdir -p ~/KMA_U1" # Chạy lệnh với quyền U1 trong script</co
               <tr><td><strong>32-bit vs 64-bit (A12)</strong></td><td>Đặc điểm độ rộng thanh ghi &amp; không gian địa chỉ (không suy ra nhanh gấp đôi). 32-bit: không gian địa chỉ lý thuyết 4 GiB (RAM vật lý có thể lớn hơn nhờ PAE); 64-bit: lý thuyết 16 EiB (thực tế giới hạn bởi CPU/kernel).</td></tr>
               <tr><td><strong>Ubuntu</strong></td><td>Triết lý Nam Phi "nhân ái". Đánh số <code>YY.MM</code> (vd <code>24.04</code>); bản LTS hỗ trợ dài hạn (chu kỳ chuẩn 5 năm, ra 2 năm/lần tháng 04 năm chẵn), Standard 9 tháng (tùy phạm vi gói/biến thể).</td></tr>
               <tr><td><strong>Linux vs BSD</strong></td><td>Linux là kernel (GPL-2.0) kết hợp GNU thành các distro; BSD (giấy phép permissive) phát triển đồng bộ cả kernel + userland từ Berkeley Unix.</td></tr>
-              <tr><td><strong>Ubuntu vs Fedora</strong></td><td>Ubuntu (Debian): gói <code>.deb</code>, local <code>dpkg</code>, có dependencies <code>apt</code>. Fedora (hệ sinh thái RPM): gói <code>.rpm</code>, local <code>rpm</code>, có dependencies <code>dnf</code>/<code>yum</code>.</td></tr>
+              <tr><td><strong>Ubuntu vs Fedora &amp; Gói (Đề 30p #5)</strong></td><td>Ubuntu (Debian): gói <code>.deb</code>, local <code>dpkg</code>, kho online <code>apt</code>/<code>apt-get</code>. Fedora (RPM): gói <code>.rpm</code>, local <code>rpm</code>, kho online <code>dnf</code> (thay <code>yum</code> từ Fedora 22–23, nhanh &amp; giải quyết dependency tốt hơn).</td></tr>
+              <tr><td><strong>Giám sát &amp; Dịch vụ (QuangMV)</strong></td><td>Giám sát: <code>iostat</code>, <code>vmstat</code>, <code>lsof -i -P -n</code>, <code>iotop</code>. Dịch vụ mạng cơ bản: <code>httpd</code> (Apache), <code>smtpd</code> (Mail), <code>bind</code> (DNS), <code>smb</code> (Samba). Tra cứu tại phòng thi: <code>man &lt;lệnh&gt;</code>, <code>--help</code>.</td></tr>
             </tbody>
           </table>
         </div>
@@ -440,7 +475,8 @@ su - U1 -c "mkdir -p ~/KMA_U1" # Chạy lệnh với quyền U1 trong script</co
           <li>Đổi tên/xóa file chỉ <code>chmod</code> file mà quên cấp <code>w+x</code> trên <strong>thư mục cha</strong>.</li>
           <li>Trả lời nhầm <code>head -10</code> là "10 ký tự" → đúng là <strong>10 dòng đầu</strong>; nhầm <code>Ctrl+Z</code> kết thúc <code>cat &gt;</code> → đúng là <strong><code>Ctrl+D</code></strong>.</li>
           <li>Mật khẩu Đề 4-C3 là <strong><code>abc@123</code></strong> (không phải <code>abc2123</code>); Đề 5/8-C4 dùng <strong><code>ps aux</code> đầy đủ</strong>.</li>
-          <li>Chưa test quyền thật bằng đúng tài khoản user (<code>su - U25 -c "..."</code>) và quên gắn ổ CD-ROM (Connected) trên VMware.</li>
+          <li>Chưa test quyền thật bằng đúng tài khoản user (<code>su - U25 -c "..."</code>) và quên bật <em>Connected</em> ổ CD/DVD trên VMware.</li>
+          <li><strong>Bẫy KTHP 2025–2026 &amp; Đề 30p:</strong> <code>chmod 000</code> không chặn được owner (phải <code>chown root:root</code> + <code>chmod 700</code>); <code>vi</code> trên file <code>555</code> dùng <code>:wq!</code>; <code>#cdisk</code> là in nhầm của <code>cfdisk</code>; cài <code>.rpm</code> từ USB cần <code>mount</code> trước khi <code>rpm -ivh</code>.</li>
         </ol>
       </div>
 
@@ -480,6 +516,6 @@ su - U1 -c "mkdir -p ~/KMA_U1" # Chạy lệnh với quyền U1 trong script</co
       'Đưa toàn bộ Câu hỏi vấn đáp "Cần ôn" về 0',
       'Chạy lại 100% lệnh kiểm chứng Editor (vi/nano/Ctrl+D) & umask',
     ],
-    labIds: ['lab-1-1', 'lab-2-2', 'lab-3-1', 'lab-4-1', 'lab-5-1'],
+    labIds: ['lab-1-1', 'lab-2-2', 'lab-3-1', 'lab-3-6', 'lab-4-1', 'lab-5-1'],
   },
 ];

@@ -364,6 +364,39 @@ umask 022`,
     },
   },
 
+  {
+    id: 'lab-3-6',
+    day: 3,
+    title: 'Lab 3.6 — KTHP De 2 & 3.1: Pass root, /etc/inittab & backup /KMA_MM',
+    examTag: 'KTHP 2025–2026',
+    scriptName: '/root/KTHP_bai4.sh',
+    steps: [
+      'Lên <code>root</code>, đổi mật khẩu <code>root</code> thành <code>87654321</code> bằng <code>chpasswd</code>.',
+      'Tạo thư mục <code>/KMA_MM</code> và copy <code>/etc/inittab</code> vào <code>/KMA_MM/</code>.',
+      'Mở <code>vi /KMA_MM/inittab</code> (hoặc <code>echo "abcd" &gt;&gt; /KMA_MM/inittab</code>) để thêm dòng cuối <code>abcd</code> rồi kiểm tra bằng <code>tail -n 5</code>.',
+      'Sao lưu thư mục <code>/KMA_MM</code> sang <code>/</code> thành <code>/KMA_MM_backup.tar.gz</code> bằng <code>tar -czvf</code>.',
+    ],
+    hint: 'Trong vi: nhấn G xuống cuối, o mở dòng mới, gõ abcd, Esc, :wq. Sau đó chạy tar -czvf /KMA_MM_backup.tar.gz /KMA_MM.',
+    sampleScript: `#!/bin/bash
+sudo -i
+echo "root:87654321" | chpasswd
+mkdir -p /KMA_MM
+cp /etc/inittab /KMA_MM/
+echo "abcd" >> /KMA_MM/inittab
+tail -n 5 /KMA_MM/inittab
+tar -czvf /KMA_MM_backup.tar.gz /KMA_MM
+ls -lh /KMA_MM_backup.tar.gz`,
+    verify: (vm) => {
+      const f = vm.resolve('/KMA_MM/inittab', 'root').node;
+      const arc = vm.resolve('/KMA_MM_backup.tar.gz', 'root').node;
+      return [
+        { label: 'Đổi mật khẩu root thành 87654321', ok: vm.users.root?.plainPass === '87654321' },
+        { label: 'Copy /etc/inittab sang /KMA_MM/inittab và có dòng abcd', ok: Boolean(f && /\babcd\b/.test(f.content)) },
+        { label: 'Sao lưu /KMA_MM sang /KMA_MM_backup.tar.gz', ok: Boolean(arc) },
+      ];
+    },
+  },
+
   // === NGÀY 4 ===
   {
     id: 'lab-4-1',

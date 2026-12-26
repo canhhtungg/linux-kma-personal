@@ -52,6 +52,8 @@ export const COMMAND_GROUPS = [
       { cmd: 'mount -o ro /dev/sdb1 /THI/THUCHANH', desc: 'Gắn chế độ chỉ đọc (chặn ghi/xóa kể cả root).', run: 'mount' },
       { cmd: 'mount -t iso9660 -o ro /dev/sr0 /KMA/Security', desc: 'Gắn ổ CD-ROM/ISO chỉ đọc.', run: 'lsblk | grep rom' },
       { cmd: 'rsync -avh /src/f /dst/ && md5sum /src/f /dst/f', desc: 'Sao lưu và kiểm tra toàn vẹn bằng MD5.', run: 'md5sum /etc/hostname' },
+      { cmd: 'cfdisk ; parted -l ; blkid ; pydf ; hwinfo', desc: '7 lệnh so sánh đĩa & phần cứng (KTHP De 1.1 & 3.2).', run: 'blkid && hwinfo' },
+      { cmd: 'mount /dev/sdb1 /mnt/usb && rpm -ivh /mnt/usb/goi.rpm', desc: 'Cài gói .rpm từ USB trong Live Mode (KTHP De 3.2).', run: 'lsblk -f' },
       { cmd: 'umount /THI1_HK', desc: 'Hủy gắn kết (phải rời khỏi thư mục trước để tránh target is busy).', run: 'df -h' },
     ],
   },
@@ -59,7 +61,7 @@ export const COMMAND_GROUPS = [
     id: 'netproc',
     title: '5. Mạng, Tiến trình & Job Control',
     items: [
-      { cmd: 'ifconfig -a ; ip -br address ; ip route', desc: 'Xem card mạng, IP, netmask, broadcast, MTU và bảng định tuyến.', run: 'ip -br address && ip route' },
+      { cmd: 'ifconfig -a ; ip -br address ; ip route ; hostname -I', desc: 'Xem card mạng, IP, netmask, broadcast, MTU và bảng định tuyến.', run: 'ip -br address && hostname -I' },
       { cmd: 'ifconfig ens33 192.168.0.100 netmask 255.255.255.0 up', desc: 'Đặt IP tĩnh và netmask cho card mạng.', run: 'ifconfig ens33' },
       { cmd: 'ifconfig ens33 mtu 1492', desc: 'Thay đổi MTU của giao diện mạng.', run: 'ifconfig ens33' },
       { cmd: 'ping -c 4 192.168.0.1', desc: 'Kiểm tra thông mạng LAN với đúng 4 gói tin.', run: 'ping -c 4 192.168.0.1' },

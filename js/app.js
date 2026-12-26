@@ -134,15 +134,9 @@ function renderHome(main) {
   const weakQa = getAllQa().filter(q => state.qaStatus[q.id] === 'review');
   const quizCorrect = QUIZ_QUESTIONS.filter(q => state.quizAnswers[q.id] === q.ans).length;
 
-  const examDate = new Date('2026-12-31T00:00:00');
-  const daysLeft = Math.max(0, Math.ceil((examDate - new Date()) / 86400000));
-
   main.innerHTML = `
     <div class="page-head">
-      <div>
-        <h1>Ôn thi Linux &amp; PMMNM</h1>
-        <div class="page-sub">Thi 31/12/2026 · còn ${daysLeft} ngày</div>
-      </div>
+      <h1>Ôn thi Linux &amp; PMMNM</h1>
       <div class="page-meta">
         <a href="#/exams" class="btn btn-sm btn-primary">Thi thử 8 đề</a>
         <button class="btn btn-sm btn-ghost" id="btnResetAll">Đặt lại</button>
@@ -277,11 +271,22 @@ function renderDay(main, dayId, tab) {
         <div class="flash-grid">
           ${day.flashcards.map((fc, i) => `
             <div class="flashcard" data-fc="${i}">
-              <div>
-                <div class="flash-side">Câu hỏi</div>
-                <div class="flash-txt">${esc(fc.front)}</div>
+              <div class="flashcard-inner">
+                <div class="flash-face flash-front">
+                  <div>
+                    <div class="flash-side">Câu hỏi</div>
+                    <div class="flash-txt">${esc(fc.front)}</div>
+                  </div>
+                  <small>Chạm để lật</small>
+                </div>
+                <div class="flash-face flash-back">
+                  <div>
+                    <div class="flash-side">Đáp án</div>
+                    <div class="flash-txt">${esc(fc.back)}</div>
+                  </div>
+                  <small>Chạm để quay lại</small>
+                </div>
               </div>
-              <small style="color:var(--text-secondary);margin-top:10px">Chạm để lật</small>
             </div>
           `).join('')}
         </div>
@@ -292,17 +297,10 @@ function renderDay(main, dayId, tab) {
     `;
 
     let allFlipped = false;
-    const toggleCard = (el, force) => {
-      const fc = day.flashcards[Number(el.dataset.fc)];
-      const flipped = force !== undefined ? force : !el.classList.contains('flipped');
-      el.classList.toggle('flipped', flipped);
-      el.querySelector('.flash-side').textContent = flipped ? 'Đáp án' : 'Câu hỏi';
-      el.querySelector('.flash-txt').textContent = flipped ? fc.back : fc.front;
-    };
-    $$('.flashcard', body).forEach(el => el.addEventListener('click', () => toggleCard(el)));
+    $$('.flashcard', body).forEach(el => el.addEventListener('click', () => el.classList.toggle('flipped')));
     $('#flipAllCards', body)?.addEventListener('click', () => {
       allFlipped = !allFlipped;
-      $$('.flashcard', body).forEach(el => toggleCard(el, allFlipped));
+      $$('.flashcard', body).forEach(el => el.classList.toggle('flipped', allFlipped));
     });
   }
 
@@ -497,7 +495,7 @@ function renderTerminalPage(main) {
       <h1>Terminal Ubuntu Live</h1>
       <div class="page-meta">
         <select id="demoSelect" class="btn btn-sm btn-subtle" style="max-width:340px">
-          <option value="">Chọn kịch bản mẫu (19 Lab)</option>
+          <option value="">Chọn kịch bản mẫu (${LABS.length} Lab)</option>
           ${LABS.map(l => `<option value="${l.id}">${esc(l.title)}</option>`).join('')}
         </select>
         <button class="btn btn-sm btn-primary" id="btnRunDemo">Chạy mẫu</button>

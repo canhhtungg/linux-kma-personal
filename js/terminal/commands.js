@@ -67,7 +67,7 @@ export const COMMAND_LIST = [
   'grep', 'find', 'locate', 'updatedb', 'stat', 'tree', 'wc', 'basename', 'mktemp', 'chmod', 'chown', 'chgrp', 'umask',
   'sudo', 'su', 'whoami', 'who', 'w', 'id', 'groups', 'useradd', 'adduser', 'chpasswd', 'passwd', 'usermod', 'userdel',
   'groupadd', 'groupmod', 'groupdel', 'gpasswd',
-  'lscpu', 'free', 'df', 'du', 'lsblk', 'fdisk', 'parted', 'blkid', 'findmnt', 'mkfs.ext4', 'mkfs.ext2', 'mkfs',
+  'lscpu', 'free', 'df', 'pydf', 'du', 'lsblk', 'fdisk', 'cfdisk', 'gdisk', 'parted', 'blkid', 'findmnt', 'hwinfo', 'mkfs.ext4', 'mkfs.ext2', 'mkfs',
   'mount', 'umount', 'rsync', 'md5sum', 'gzip', 'gunzip', 'tar',
   'ifconfig', 'ip', 'ping', 'wget', 'curl', 'netstat', 'ps', 'top', 'htop', 'sleep', 'jobs', 'fg', 'bg', 'kill', 'pkill', 'killall', 'renice',
   'vi', 'vim', 'nano', 'clear', 'history', 'date', 'hostname', 'uname', 'crontab', 'journalctl', 'logger', 'apt', 'dpkg', 'rpm', 'yum', 'dnf',
@@ -121,6 +121,10 @@ export function explainCommand(rawLine) {
     'locate': 'Tìm nhanh theo cơ sở dữ liệu chỉ mục (cập nhật bằng updatedb).',
     'head': 'Xem N dòng đầu của file (mặc định 10 dòng, KHÔNG phải ký tự).',
     'tail': 'Xem N dòng cuối của file (-f theo dõi ghi mới theo thời gian thực).',
+    'blkid': 'Xem UUID và loại hệ thống tệp (FSTYPE) của các thiết bị khối.',
+    'pydf': 'Phiên bản màu/trực quan của df viết bằng Python (cần cài thêm).',
+    'cfdisk': 'Phân vùng đĩa giao diện văn bản bán đồ họa (tránh nhầm typo #cdisk).',
+    'hwinfo': 'Liệt kê chi tiết thông tin phần cứng toàn hệ thống (--disk, --short).',
     'df': 'Xem dung lượng các filesystem đã mount (-h dễ đọc).',
     'du': 'Xem dung lượng chiếm dụng của thư mục/file (-sh tổng gọn).',
     'vi': 'Trình soạn thảo Vi (i nhập, Esc thoát nhập, :wq lưu & thoát, :q! thoát không lưu, dd xóa dòng).',
@@ -963,7 +967,8 @@ export function runBuiltin(vm, cmd, args, stdin = '', shellCtx = {}) {
       break;
     }
 
-    case 'df': {
+    case 'df':
+    case 'pydf': {
       out.push('Filesystem      Size  Used Avail Use% Mounted on');
       for (const m of vm.mounts) {
         const dev = vm.devices[m.device];
@@ -971,6 +976,23 @@ export function runBuiltin(vm, cmd, args, stdin = '', shellCtx = {}) {
         const use = m.target === '/' ? '34%' : (m.fstype === 'iso9660' ? '100%' : '2%');
         out.push(`${m.device.padEnd(15)} ${sz.padStart(4)}  ${m.target === '/' ? '6.5G' : '24M '}  ${m.target === '/' ? '12.5G' : '970M'} ${use.padStart(4)} ${m.target}`);
       }
+      break;
+    }
+
+    case 'cfdisk':
+    case 'gdisk': {
+      out.push(`${cmd}: Công cụ phân vùng đĩa (${cmd === 'gdisk' ? 'chuẩn GPT' : 'giao diện văn bản bán đồ họa MBR/GPT'}). Các phân vùng hiện có: /dev/sda1 (/), /dev/sdb1 (Primary), /dev/sdb2 (Extended), /dev/sdb5 (Logical).`);
+      break;
+    }
+
+    case 'hwinfo': {
+      out.push('disk:');
+      out.push('  /dev/sda             VMware Virtual NVMe/SATA Disk (20 GB)');
+      out.push('  /dev/sdb             VMware Virtual Lab Disk (2 GB)');
+      out.push('cdrom:');
+      out.push('  /dev/sr0             VMware Virtual IDE CDROM Drive');
+      out.push('network:');
+      out.push('  ens33                Intel 82545EM Gigabit Ethernet');
       break;
     }
 
@@ -1505,7 +1527,7 @@ export function runBuiltin(vm, cmd, args, stdin = '', shellCtx = {}) {
 
     case 'clear': return { clear: true, stdout: '', stderr: '', exitCode: 0 };
     case 'date': out.push('Sat Dec 26 08:45:00 +07 2026'); break;
-    case 'hostname': out.push(vm.hostname); break;
+    case 'hostname': out.push(args.includes('-I') ? vm.interfaces.ens33.ip : vm.hostname); break;
     case 'uname': out.push(args.includes('-a') ? `Linux ${vm.hostname} 5.15.0-kma x86_64 GNU/Linux` : 'Linux'); break;
     case 'crontab': out.push('# m h dom mon dow command\n0 2 * * 1 /usr/local/bin/backup.sh  # 02:00 sáng thứ 2 hàng tuần'); break;
     case 'journalctl': out.push('Dec 26 08:00:01 kma-vm systemd[1]: Reached target Multi-User System.\nDec 26 08:02:00 kma-vm cron[502]: job ok'); break;

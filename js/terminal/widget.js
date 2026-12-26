@@ -25,9 +25,7 @@ export class TerminalWidget {
   }
 
   _bootBanner() {
-    this.lines = [
-      { cls: 'ubu-out-muted', text: 'Ubuntu 22.04.4 LTS (Live) — gõ "sudo -i" để lên root, Tab để hoàn thành lệnh' },
-    ];
+    this.lines = [];
   }
 
   resetVM() {
